@@ -8,6 +8,9 @@ on:
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    env:
+      CI: true
+      ANDROID_HOME: /usr/local/lib/android/sdk
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,8 +29,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Align Expo SDK 52 package versions
+        run: npx expo install --fix
+
       - name: Generate Android project (Expo Prebuild)
-        run: npx expo prebuild --platform android --non-interactive
+        run: npx expo prebuild --platform android --clean --non-interactive
+
+      - name: Configure Android SDK path
+        run: echo "sdk.dir=$ANDROID_HOME" > android/local.properties
 
       - name: Build Release APK
         working-directory: android
