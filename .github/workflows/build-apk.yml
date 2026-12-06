@@ -29,8 +29,10 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Align Expo SDK 52 package versions
-        run: npx expo install --fix
+      - name: Install required Expo packages & align SDK 52
+        run: |
+          npx expo install expo-asset expo-font
+          npx expo install --fix
 
       - name: Generate Android project (Expo Prebuild)
         run: npx expo prebuild --platform android --clean --non-interactive
